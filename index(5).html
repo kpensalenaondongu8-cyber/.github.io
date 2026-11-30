@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Portfolio of Kpensalen Aondongu Thomas, software developer working with Python and Go.">
+<title>Kpensalen Aondongu Thomas</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: single-column portfolio, one narrow reading column, projects as a two-up grid that stacks on phones */
+:root {
+  --bg: #f7f8f6;
+  --surface: #ffffff;
+  --fg: #16201b;
+  --muted: #55625b;
+  --line: #dde3de;
+  --accent: #0f5c3f;
+  --accent-fg: #ffffff;
+  --tag-bg: #e8f0ec;
+  --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1512; --surface: #151f1a; --fg: #e8eee9; --muted: #9aaaa1;
+    --line: #26352d; --accent: #4fc08d; --accent-fg: #0b1410; --tag-bg: #1c2b23;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1512; --surface: #151f1a; --fg: #e8eee9; --muted: #9aaaa1;
+  --line: #26352d; --accent: #4fc08d; --accent-fg: #0b1410; --tag-bg: #1c2b23;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0;
+}
+.wrap { max-width: 920px; margin: 0 auto; }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; text-wrap: balance; margin: 0; }
+
+nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.brand { font-family: var(--font-display); font-weight: 600; font-size: 1rem; color: var(--fg); text-decoration: none; }
+nav ul { display: flex; gap: 20px; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
+nav ul a { color: var(--muted); text-decoration: none; font-size: 0.9rem; }
+nav ul a:hover { color: var(--accent); }
+
+.hero { padding: 64px 0 56px; display: grid; gap: 20px; }
+.eyebrow { font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin: 0; }
+.hero h1 { font-size: clamp(2.1rem, 6vw, 3.4rem); font-weight: 700; letter-spacing: -0.02em; }
+.hero .lead { font-size: 1.15rem; color: var(--muted); max-width: 60ch; margin: 0; }
+.actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+.btn { display: inline-block; padding: 11px 20px; border-radius: 6px; font-weight: 500; font-size: 0.95rem; text-decoration: none; border: 1px solid var(--accent); }
+.btn.primary { background: var(--accent); color: var(--accent-fg); }
+.btn.ghost { color: var(--accent); background: transparent; }
+.btn:hover { opacity: 0.88; }
+
+section { padding: 48px 0; border-top: 1px solid var(--line); }
+.sec-head { display: grid; gap: 6px; margin-bottom: 28px; }
+.sec-head h2 { font-size: 1.6rem; font-weight: 600; letter-spacing: -0.01em; }
+.sec-head p { margin: 0; color: var(--muted); max-width: 60ch; }
+
+.about p { max-width: 68ch; margin: 0 0 14px; }
+.about p:last-child { margin-bottom: 0; }
+
+.skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.skill-group { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 20px; min-width: 0; }
+.skill-group h3 { font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-bottom: 12px; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.tags li { background: var(--tag-bg); color: var(--fg); padding: 4px 10px; border-radius: 4px; font-size: 0.85rem; }
+
+.projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 20px; }
+.project { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 24px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.project h3 { font-size: 1.2rem; font-weight: 600; }
+.project .stack { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); margin: 0; }
+.project ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 0.95rem; }
+.project .link { margin-top: auto; font-weight: 500; font-size: 0.95rem; }
+
+.edu { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 24px; }
+.edu-top { display: flex; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; margin-bottom: 12px; }
+.edu h3 { font-size: 1.2rem; font-weight: 600; }
+.edu .when { color: var(--muted); font-size: 0.9rem; margin: 0; }
+.edu ul { margin: 0; padding-left: 18px; display: grid; gap: 8px; }
+
+.contact-grid { display: grid; gap: 14px; max-width: 520px; }
+.contact-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px 18px; }
+.contact-row .label { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 600; display: block; }
+.contact-row .value { overflow-wrap: anywhere; user-select: all; }
+.copy { font: inherit; font-size: 0.85rem; background: transparent; color: var(--accent); border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+.copy:hover { border-color: var(--accent); }
+.social { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
+
+footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: 0.85rem; }
+
+@media (max-width: 520px) {
+  .hero { padding: 44px 0 40px; }
+  nav ul { gap: 14px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .btn, .copy, nav ul a { transition: opacity 0.15s, color 0.15s, border-color 0.15s; }
+}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="brand" href="#top">Kpensalen Aondongu Thomas</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero" id="top">
+    <p class="eyebrow">Software Developer · Python and Go</p>
+    <h1>Kpensalen Aondongu Thomas</h1>
+    <p class="lead">I build full-stack web applications with Python and Go: authenticated apps, relational databases and third-party API integrations. I am training at Learn2Earn in Gboko, Benue State, and working toward a career in AI engineering.</p>
+    <div class="actions">
+      <a class="btn primary" href="#projects">View projects</a>
+      <a class="btn ghost" href="#contact">Get in touch</a>
+    </div>
+  </header>
+
+  <section id="about" class="about">
+    <div class="sec-head"><h2>About</h2></div>
+    <p>I started with no programming background. At Learn2Earn I learn Go and Python through coding projects, each followed by an audit where an auditor reviews my code and questions me on it. Every line has to be explained and defended, so I build things I understand.</p>
+    <p>My projects solve concrete problems: helping National Youth Service Corps members find their place of assignment and housing, and running a complete food ordering flow with user accounts and order history. I am looking for a remote developer role where I can keep building and learning.</p>
+  </section>
+
+  <section id="skills">
+    <div class="sec-head"><h2>Skills</h2></div>
+    <div class="skills">
+      <div class="skill-group"><h3>Languages</h3>
+        <ul class="tags"><li>Python</li><li>Go</li><li>HTML</li><li>CSS</li><li>JavaScript</li><li>SQL</li></ul></div>
+      <div class="skill-group"><h3>Backend and web</h3>
+        <ul class="tags"><li>Flask</li><li>Go net/http</li><li>html/template</li><li>REST APIs</li><li>Authentication</li></ul></div>
+      <div class="skill-group"><h3>Databases</h3>
+        <ul class="tags"><li>SQLite</li><li>PostgreSQL</li></ul></div>
+      <div class="skill-group"><h3>Services and deployment</h3>
+        <ul class="tags"><li>Google Maps and Places</li><li>Render</li><li>PythonAnywhere</li></ul></div>
+      <div class="skill-group"><h3>Computer science</h3>
+        <ul class="tags"><li>Hash tables</li><li>Linked lists</li><li>Stacks and queues</li><li>Big-O</li></ul></div>
+      <div class="skill-group"><h3>Tools</h3>
+        <ul class="tags"><li>Git and GitHub</li><li>Linux</li><li>Virtual environments</li></ul></div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="sec-head"><h2>Projects</h2><p>Selected work in Python and Go.</p></div>
+    <div class="projects">
+      <article class="project">
+        <h3>NYSC Companion</h3>
+        <p class="stack">Python · SQLite · Google Maps and Places</p>
+        <ul>
+          <li>Helps National Youth Service Corps members find their place of primary assignment, with map pinning in street or satellite view and search by name, town and state.</li>
+          <li>Rental houses are limited to listings near the corper's PPA, with call and WhatsApp buttons. Only verified house agents can post.</li>
+          <li>Former corps members can review PPAs and agents. A jobs board with employer verification is planned.</li>
+        </ul>
+        <a class="link" href="https://github.com/kpensalenaondongu8-cyber/nysc-companion" target="_blank" rel="noopener">View on GitHub</a>
+      </article>
+
+      <article class="project">
+        <h3>Food Ordering App</h3>
+        <p class="stack">Python · Flask · SQLite</p>
+        <ul>
+          <li>Full ordering flow: signup, login and logout with hashed passwords and sessions, guest and member views, cart and checkout.</li>
+          <li>Relational tables for orders and order items with foreign keys, plus an order history page.</li>
+          <li>Moved storage from JSON files to a real database.</li>
+        </ul>
+      </article>
+
+      <article class="project">
+        <h3>Groupie Tracker</h3>
+        <p class="stack">Go · REST API · html/template</p>
+        <ul>
+          <li>Web application that consumes a multi-endpoint REST API and renders the data with Go HTML templates.</li>
+        </ul>
+      </article>
+
+      <article class="project">
+        <h3>Go REST API and ASCII Art Web</h3>
+        <p class="stack">Go standard library</p>
+        <ul>
+          <li>CRUD REST API with GET, POST and DELETE endpoints, using only the standard library.</li>
+          <li>ASCII art web app with <code>net/http</code> and <code>html/template</code>, plus a terminal version with ANSI colours and alignment based on terminal width.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="sec-head"><h2>Education and training</h2></div>
+    <div class="edu">
+      <div class="edu-top">
+        <h3>Learn2Earn, Gboko, Benue State</h3>
+        <p class="when">2026 to present</p>
+      </div>
+      <ul>
+        <li>Software development programme where I learn Go and Python through coding projects, each followed by an audit in which an auditor reviews the code and questions the student verbally.</li>
+        <li>Completed projects include Go Reloaded (string manipulation, file I/O, hex and binary conversion), Groupie Tracker and ASCII Art Web. Scored 90 to 95 on graded HTML and CSS exercises.</li>
+        <li>Data structures and algorithms in Python, including hash tables, linked lists, stacks and queues.</li>
+        <li>AI engineering: a six-phase, Python-first roadmap, in progress.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="sec-head"><h2>Contact</h2><p>Open to remote developer roles. Email is the best way to reach me.</p></div>
+    <div class="contact-grid">
+      <div class="contact-row">
+        <div><span class="label">Email</span><span class="value" id="email-val">kpensalenaondongu8@gmail.com</span></div>
+        <button class="copy" type="button" data-target="email-val">Copy</button>
+      </div>
+      <div class="contact-row">
+        <div><span class="label">Phone</span><span class="value" id="phone-val">08164431360</span></div>
+        <button class="copy" type="button" data-target="phone-val">Copy</button>
+      </div>
+      <div class="contact-row">
+        <div><span class="label">Location</span><span class="value">Gboko, Benue State, Nigeria</span></div>
+      </div>
+    </div>
+    <div class="social">
+      <a class="btn ghost" href="https://github.com/kpensalenaondongu8-cyber" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/thomas-aondongu-7562103b5/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </section>
+
+  <footer>© 2026 Kpensalen Aondongu Thomas</footer>
+</div>
+
+<script>
+document.querySelectorAll('.copy').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var el = document.getElementById(btn.getAttribute('data-target'));
+    var text = el.textContent.trim();
+    function done() { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy'; }, 1500); }
+    function fallback() {
+      var r = document.createRange(); r.selectNodeContents(el);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      btn.textContent = 'Selected';
+      setTimeout(function () { btn.textContent = 'Copy'; }, 1500);
+    }
+    try {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } catch (e) { fallback(); }
+  });
+});
+</script>
+</body>
+</html>
